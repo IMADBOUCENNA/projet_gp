@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+<div class="card student-form">
+    <h2>Créer un service</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">Nom du service *</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+
+        <hr>
+        <label>
+            <input type="checkbox" name="create_manager" value="1"> Créer un compte chef de service
+        </label>
+        <div style="margin-top:0.6rem;">
+            <label for="mgr_username">Nom d'utilisateur manager</label>
+            <input id="mgr_username" name="mgr_username" type="text">
+
+            <label for="mgr_email">Email</label>
+            <input id="mgr_email" name="mgr_email" type="email">
+
+            <label for="mgr_password">Mot de passe</label>
+            <input id="mgr_password" name="mgr_password" type="password">
+        </div>
+
+        <div style="display:flex; gap:0.6rem; align-items:center; margin-top:0.6rem;">
+            <button type="submit" class="btn btn-primary">Créer</button>
+            <a href="{% url 'services_list' %}" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

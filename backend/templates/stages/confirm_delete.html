@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+<div class="card student-form">
+    <h2>Supprimer un Stage</h2>
+    <p>Confirmez la suppression du stage : <strong>{{ stage.title }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a href="{% url 'stages_list' %}" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

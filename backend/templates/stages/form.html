@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+<div class="card student-form">
+    <h2>{% if stage %}Modifier un Stage{% else %}Créer un Stage{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="title">Titre *</label>
+        <input id="title" name="title" type="text" value="{{ stage.title|default:'' }}" required>
+
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="4" required>{{ stage.description|default:'' }}</textarea>
+
+        <label for="domain">Domaine</label>
+        <input id="domain" name="domain" type="text" value="{{ stage.domain|default:'' }}">
+
+        <label for="duration">Durée</label>
+        <input id="duration" name="duration" type="text" value="{{ stage.duration|default:'' }}"
+            placeholder="ex: 3 mois">
+
+        <label for="start_date">Date de début</label>
+        <input id="start_date" name="start_date" type="date" value="{{ stage.start_date|default:'' }}">
+
+        <label for="end_date">Date de fin</label>
+        <input id="end_date" name="end_date" type="date" value="{{ stage.end_date|default:'' }}">
+
+        <label for="status">Statut</label>
+        <label for="service">Service (optionnel)</label>
+        <select id="service" name="service">
+            <option value="">-- Aucun --</option>
+            {% for svc in services %}
+            {% if stage and stage.service and stage.service.id == svc.id %}
+            <option value="{{ svc.id }}" selected>{{ svc.name }}</option>
+            {% else %}
+            <option value="{{ svc.id }}">{{ svc.name }}</option>
+            {% endif %}
+            {% endfor %}
+        </select>
+
+        <label for="status">Statut</label>
+        <select id="status" name="status">
+            {% for code, label in statuses %}
+            {% if stage and stage.status == code %}
+            <option value="{{ code }}" selected>{{ label }}</option>
+            {% elif not stage and status == code %}
+            <option value="{{ code }}" selected>{{ label }}</option>
+            {% else %}
+            <option value="{{ code }}">{{ label }}</option>
+            {% endif %}
+            {% endfor %}
+        </select>
+
+        <div style="display:flex; gap:0.6rem; align-items:center; margin-top:0.6rem;">
+            <button type="submit" class="btn btn-primary">{% if stage %}Enregistrer{% else %}Créer{% endif %}</button>
+            <a href="{% url 'stages_list' %}" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

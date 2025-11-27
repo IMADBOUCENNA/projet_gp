@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Établissement</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Établissement</h2>
+        <a href="{% url 'stages_list' %}">Mes Stages</a>
+        <a href="{% url 'stage_create' %}">Créer un Stage</a>
+        <a href="{% url 'services_list' %}">Gérer les Services</a>
+        <a href="{% url 'service_create' %}">+ Créer Service / Chef</a>
+        <a href="{% url 'logout' %}">Déconnexion</a>
+    </div>
+
+    <div class="main">
+        <h1>Dashboard Établissement</h1>
+        <p>Gérez vos offres de stages et les services.</p>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>Stages Total</h3>
+                <div class="value">{{ total_stages }}</div>
+            </div>
+            <div class="card">
+                <h3>Stages Disponibles</h3>
+                <div class="value">{{ available_stages }}</div>
+            </div>
+            <div class="card">
+                <h3>Stages en Cours</h3>
+                <div class="value">{{ in_progress_stages }}</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

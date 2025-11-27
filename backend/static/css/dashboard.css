@@ -1,0 +1,291 @@
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f5f7fa;
+    display: flex;
+}
+
+h1 {
+    color: #1f2937;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+h2 {
+    color: #1f2937;
+}
+
+p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #003366;
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar a:hover {
+    background: #004080;
+    border-left-color: #3b82f6;
+    padding-left: 24px;
+    color: #fff;
+}
+
+.main {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+}
+
+.main h1 {
+    margin-bottom: 8px;
+}
+
+.main>p {
+    margin-bottom: 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #6b7280;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card .value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #003366;
+}
+
+.chart-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chart-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1f2937;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar a {
+        padding: 10px 15px;
+    }
+}
+
+/* Styles spécifiques pour les listes et formulaires d'étudiants */
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.card label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card input[type="date"],
+.card input[type="file"],
+.card select,
+.card textarea {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #ffffff;
+}
+
+.card button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.card button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.card button.danger {
+    background: #dc2626;
+}
+
+.card button.ghost {
+    background: transparent;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+/* Table styles for student list */
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+.card table thead th {
+    text-align: left;
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+    border-bottom: 1px solid #e6edf3;
+}
+
+.card table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.card table tbody tr:hover {
+    background: #fbfdff;
+}
+
+.actions a {
+    color: #2563eb;
+    text-decoration: none;
+    margin-right: 0.5rem;
+    font-weight: 600;
+}
+
+.actions a.delete {
+    color: #dc2626;
+}
+
+/* Small helpers */
+.muted {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+    .card table thead {
+        display: none;
+    }
+
+    .card table,
+    .card table tbody,
+    .card table tr,
+    .card table td {
+        display: block;
+        width: 100%;
+    }
+
+    .card table tr {
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid #eaeef5;
+    }
+
+    .card table td {
+        padding-left: 50%;
+        position: relative;
+    }
+
+    .card table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 0.75rem;
+        font-weight: 700;
+        color: #374151;
+    }
+}

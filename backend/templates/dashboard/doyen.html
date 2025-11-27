@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Doyen</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Doyen</h2>
+
+        <a href="{% url 'create_student' %}">Créer un Étudiant</a>
+        <a href="{% url 'create_etablissement' %}">Créer un Établissement</a>
+        <a href="{% url 'students_list' %}">Liste des Étudiants</a>
+        <a href="#">Statistiques</a>
+        <a href="{% url 'logout' %}">Déconnexion</a>
+    </div>
+
+    <div class="main">
+        <h1>Dashboard Doyen</h1>
+        <p>Vue générale sur tous les étudiants de la faculté.</p>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+
+            <div class="card">
+                <h3>Étudiants inscrits</h3>
+                <div class="value">{{ total_students }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Étudiants en stage</h3>
+                <div class="value">{{ students_in_stage }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Étudiants sans stage</h3>
+                <div class="value">{{ students_no_stage }}</div>
+            </div>
+
+        </div>
+
+        <!-- Chart: Répartition -->
+        <div class="chart-box">
+            <h3>Répartition par Année d'Étude</h3>
+            <canvas id="yearChart"></canvas>
+        </div>
+
+    </div>
+
+    <!--<script>
+const ctx = document.getElementById('yearChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ year_labels|safe }},
+        datasets: [{
+            label: 'Nombre d\'étudiants',
+            data: {{ year_counts|safe }},
+        }]
+    }
+});
+</script> -->
+
+</body>
+
+</html>

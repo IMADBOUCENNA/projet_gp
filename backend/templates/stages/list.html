@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+<div class="card student-list">
+    <h2>Mes Stages</h2>
+
+    <form method="get" style="margin-bottom:1rem; display:flex; gap:0.5rem; align-items:center;">
+        <input type="text" name="q" placeholder="Recherche (titre, description)" value="{{ q|default:'' }}"
+            style="flex:1; padding:0.5rem;">
+        <select name="status" style="padding:0.5rem;">
+            <option value="">-- Tous les statuts --</option>
+            {% for code, label in statuses %}
+            {% if status == code %}
+            <option value="{{ code }}" selected>{{ label }}</option>
+            {% else %}
+            <option value="{{ code }}">{{ label }}</option>
+            {% endif %}
+            {% endfor %}
+        </select>
+        <input type="text" name="domain" placeholder="Domaine" value="{{ domain|default:'' }}"
+            style="width:120px; padding:0.5rem;">
+        <button type="submit" style="background:#10b981;">Filtrer</button>
+    </form>
+
+    <a href="{% url 'stage_create' %}"
+        style="display:inline-block; margin-bottom:1rem; padding:0.6rem 0.9rem; background:#3b82f6; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">+
+        Créer un Stage</a>
+
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="text-align:left; border-bottom:1px solid #e5e7eb;">
+                <th>Titre</th>
+                <th>Domaine</th>
+                <th>Service</th>
+                <th>Durée</th>
+                <th>Statut</th>
+                <th>Étudiant</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stage in page_obj.object_list %}
+            <tr style="border-bottom:1px solid #f3f4f6;">
+                <td data-label="Titre">{{ stage.title }}</td>
+                <td data-label="Domaine">{{ stage.domain }}</td>
+                <td data-label="Service">{{ stage.service.name|default:'--' }}</td>
+                <td data-label="Durée">{{ stage.duration }}</td>
+                <td data-label="Statut">
+                    <span class="status-badge status-{{ stage.status }}">
+                        {{ stage.get_status_display }}
+                    </span>
+                </td>
+                <td data-label="Étudiant">{{ stage.student.first_name|default:"--" }} {{
+                    stage.student.last_name|default:"" }}</td>
+                <td data-label="Actions" class="actions">
+                    <a class="edit" href="{% url 'stage_edit' stage.pk %}">Modifier</a>
+                    <a class="delete" href="{% url 'stage_delete' stage.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Aucun stage trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center;">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← précédent</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">suivant →</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

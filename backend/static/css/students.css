@@ -1,0 +1,322 @@
+/* Styles spécifiques pour la page Liste des étudiants */
+
+/* Reset pour éviter les conflits avec la base */
+.card.student-list * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.card.student-list {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card.student-list h2 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+    text-align: left;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 0.75rem;
+}
+
+/* Search & filter row */
+.card.student-list form[method="get"] {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card.student-list form[method="get"] input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fafafa;
+    font-size: 0.95rem;
+    transition: border 0.3s;
+}
+
+.card.student-list form[method="get"] input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.card.student-list form[method="get"] input[type="text"]::placeholder {
+    color: #9ca3af;
+}
+
+.card.student-list form[method="get"] button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.3s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.card.student-list form[method="get"] button:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* Table styles */
+.card.student-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.card.student-list thead {
+    background: #f8fafc;
+}
+
+.card.student-list thead th {
+    padding: 1rem 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card.student-list tbody td {
+    padding: 1rem 0.75rem;
+    font-size: 0.95rem;
+    color: #374151;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fff;
+}
+
+.card.student-list tbody tr {
+    transition: background-color 0.2s;
+}
+
+.card.student-list tbody tr:hover {
+    background: #f9fafb;
+}
+
+.card.student-list tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Actions links */
+.card.student-list .actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.card.student-list .actions a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.card.student-list .actions a.edit {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.card.student-list .actions a.edit:hover {
+    background: #2563eb;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.card.student-list .actions a.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border-color: #dc2626;
+}
+
+.card.student-list .actions a.delete:hover {
+    background: #dc2626;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Empty state */
+.card.student-list tbody td[colspan="7"] {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+    font-style: italic;
+    background: #fafafa;
+}
+
+/* Pagination */
+.card.student-list>div[style] {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.card.student-list>div[style] a {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background: #fff;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #d1d5db;
+    transition: all 0.3s;
+}
+
+.card.student-list>div[style] a:hover {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+
+.card.student-list>div[style] span {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+    .card.student-list {
+        padding: 1rem;
+        margin: 1rem;
+    }
+
+    .card.student-list form[method="get"] {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card.student-list form[method="get"] input[type="text"] {
+        min-width: auto;
+        margin-bottom: 0.5rem;
+    }
+
+    .card.student-list table thead {
+        display: none;
+    }
+
+    .card.student-list table,
+    .card.student-list tbody,
+    .card.student-list tr,
+    .card.student-list td {
+        display: block;
+        width: 100%;
+    }
+
+    .card.student-list tr {
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .card.student-list td {
+        padding: 0.75rem 0.75rem 0.75rem 50%;
+        position: relative;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .card.student-list td:last-child {
+        border-bottom: none;
+    }
+
+    .card.student-list td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.875rem;
+    }
+
+    .card.student-list .actions {
+        justify-content: flex-start;
+        margin-top: 0.5rem;
+    }
+
+    .card.student-list>div[style] {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    .card.student-list td {
+        padding-left: 45%;
+    }
+
+    .card.student-list .actions {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .card.student-list .actions a {
+        text-align: center;
+    }
+}
+
+/* Status badge styles */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.status-available {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-badge.status-in_progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.status-completed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-badge.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}

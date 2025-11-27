@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+<div class="card student-list">
+    <h2>Mes Services</h2>
+    <a href="{% url 'service_create' %}" class="btn btn-primary" style="margin-bottom:1rem;">+ Créer un service</a>
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="text-align:left; border-bottom:1px solid #e5e7eb;">
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Manager</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for svc in services %}
+            <tr style="border-bottom:1px solid #f3f4f6;">
+                <td data-label="Nom">{{ svc.name }}</td>
+                <td data-label="Description">{{ svc.description|truncatechars:80 }}</td>
+                <td data-label="Manager">{{ svc.manager.username|default:'--' }}</td>
+                <td data-label="Actions">
+                    <!-- Future: edit/delete -->
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Aucun service défini.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

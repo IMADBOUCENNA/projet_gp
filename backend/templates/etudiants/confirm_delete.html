@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card student-form">
+    <h2>Supprimer étudiant</h2>
+    <p>Confirmez la suppression de <strong>{{ student.first_name }} {{ student.last_name }} ({{ student.student_id
+            }})</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a href="{% url 'students_list' %}" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
