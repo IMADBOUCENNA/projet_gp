@@ -66,14 +66,19 @@
         </tbody>
     </table>
 
-    <div style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center;">
-        {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}">← précédent</a>
-        {% endif %}
-        <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-        {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}">suivant →</a>
-        {% endif %}
+    <div style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:0.5rem;">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">← précédent</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">suivant →</a>
+            {% endif %}
+        </div>
+        <a href="{% url 'dashboard_etablissement' %}"
+            style="padding:0.5rem 1rem; background:#6b7280; color:#fff; border-radius:8px; text-decoration:none; font-size:0.9rem;">Retour
+            Dashboard</a>
     </div>
 </div>
 {% endblock %}

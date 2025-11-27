@@ -1,32 +1,26 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth.models import User
 from accounts.models import Role
-from .models import Stage
-from .models import Service
+from accounts.decorators import require_etablissement
+from accounts.services import UserCreationService
+from .models import Stage, Service
 from django.core.paginator import Paginator
 
 
-def _is_etablissement(user):
-    try:
-        return user.profile.role == Role.ETABLISSEMENT
-    except Exception:
-        return False
-
-
 @login_required
+@require_etablissement
 def stage_list(request):
-    if not _is_etablissement(request.user):
-        return redirect("login")
-
-    # Afficher uniquement les stages de cet établissement
+    """List stages for the current établissement."""
+    # Display only stages for this établissement
     qs = (
         Stage.objects.filter(etablissement=request.user)
-        .select_related("student__user")
+        .select_related("student__user", "service")
         .all()
     )
 
-    # Filtres
+    # Filters
     status = request.GET.get("status")
     domain = request.GET.get("domain")
     q = request.GET.get("q")
@@ -60,10 +54,9 @@ def stage_list(request):
 
 
 @login_required
+@require_etablissement
 def stage_create(request):
-    if not _is_etablissement(request.user):
-        return redirect("login")
-
+    """Create a new stage."""
     if request.method == "POST":
         title = request.POST.get("title")
         description = request.POST.get("description")
@@ -72,12 +65,15 @@ def stage_create(request):
         start_date = request.POST.get("start_date")
         end_date = request.POST.get("end_date")
         status = request.POST.get("status", "available")
-
         service_id = request.POST.get("service")
 
         if not title or not description:
             messages.error(request, "Titre et description requis.")
-            return render(request, "stages/form.html")
+            return render(
+                request,
+                "stages/form.html",
+                {"services": Service.objects.filter(etablissement=request.user)},
+            )
 
         service_obj = None
         if service_id:
@@ -113,10 +109,9 @@ def stage_create(request):
 
 
 @login_required
+@require_etablissement
 def stage_edit(request, pk):
-    if not _is_etablissement(request.user):
-        return redirect("login")
-
+    """Edit an existing stage."""
     stage = get_object_or_404(Stage, pk=pk, etablissement=request.user)
 
     if request.method == "POST":
@@ -159,20 +154,31 @@ def stage_edit(request, pk):
 
 
 @login_required
-def service_list(request):
-    if not _is_etablissement(request.user):
-        return redirect("login")
+@require_etablissement
+def stage_delete(request, pk):
+    """Delete a stage."""
+    stage = get_object_or_404(Stage, pk=pk, etablissement=request.user)
 
+    if request.method == "POST":
+        stage.delete()
+        messages.success(request, "Stage supprimé.")
+        return redirect("stages_list")
+
+    return render(request, "stages/confirm_delete.html", {"stage": stage})
+
+
+@login_required
+@require_etablissement
+def service_list(request):
+    """List services for the current établissement."""
     qs = Service.objects.filter(etablissement=request.user)
     return render(request, "stages/services_list.html", {"services": qs})
 
 
 @login_required
+@require_etablissement
 def service_create(request):
-    """Create a service for this etablissement. Optionally create a manager user (chef de service)."""
-    if not _is_etablissement(request.user):
-        return redirect("login")
-
+    """Create a service for this établissement. Optionally create a manager (chef de service)."""
     if request.method == "POST":
         name = request.POST.get("name")
         description = request.POST.get("description")
@@ -192,39 +198,17 @@ def service_create(request):
             mgr_email = request.POST.get("mgr_email")
             mgr_password = request.POST.get("mgr_password")
             if mgr_username and mgr_password:
-                from django.contrib.auth.models import User
-
-                user, created = User.objects.get_or_create(
-                    username=mgr_username, defaults={"email": mgr_email or ""}
-                )
-                if created:
-                    user.set_password(mgr_password)
-                    user.save()
-                # set role to CHEF_SERVICE
                 try:
-                    user.profile.role = Role.CHEF_SERVICE
-                    user.profile.save()
-                except Exception:
-                    pass
-                svc.manager = user
-                svc.save()
+                    # Use centralized service for user creation
+                    user, created = UserCreationService.create_chef_service(
+                        mgr_username, mgr_password, mgr_email
+                    )
+                    svc.manager = user
+                    svc.save()
+                except Exception as e:
+                    messages.error(request, f"Erreur création manager: {e}")
 
         messages.success(request, "Service créé.")
         return redirect("services_list")
 
     return render(request, "stages/service_form.html")
-
-
-@login_required
-def stage_delete(request, pk):
-    if not _is_etablissement(request.user):
-        return redirect("login")
-
-    stage = get_object_or_404(Stage, pk=pk, etablissement=request.user)
-
-    if request.method == "POST":
-        stage.delete()
-        messages.success(request, "Stage supprimé.")
-        return redirect("stages_list")
-
-    return render(request, "stages/confirm_delete.html", {"stage": stage})

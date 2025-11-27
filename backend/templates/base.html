@@ -45,7 +45,7 @@
         main {
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             padding: 3rem 1rem;
             min-height: 80vh;
         }
@@ -57,6 +57,11 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             width: 100%;
             max-width: 400px;
+        }
+
+        /* Wider cards for forms (create student, create établissement, etc.) */
+        .card.student-form {
+            max-width: 700px;
         }
 
         h2 {
@@ -129,10 +134,20 @@
 
 <body>
     <nav>
-        <div><a href="/">Accueil</a></div>
+        <div>
+            <a href="/">Accueil</a>
+            {% if user.is_authenticated %}
+            <a href="{% if user.profile.role == 'doyen' %}{% url 'dashboard_doyen' %}{% elif user.profile.role == 'etudiant' %}{% url 'dashboard_etudiant' %}{% elif user.profile.role == 'etablissement' %}{% url 'dashboard_etablissement' %}{% elif user.profile.role == 'chef_service' %}{% url 'dashboard_chef_service' %}{% endif %}"
+                style="margin-left: 1rem;">← Retour Dashboard</a>
+            {% endif %}
+        </div>
         <div>
             {% if user.is_authenticated %}
+            {% if student %}
+            <span>{{ student.first_name }} {{ student.last_name }}</span>
+            {% else %}
             <span>Connecté : {{ user.username }}</span>
+            {% endif %}
             <a href="{% url 'logout' %}">Déconnexion</a>
             {% endif %}
         </div>
